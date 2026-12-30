@@ -159,6 +159,7 @@ textarea {
     color: #777777;
 }
 
+#sync-now,
 #connection-settings {
     display: block;
     margin: 20px auto 0;

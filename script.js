@@ -7,6 +7,11 @@ const endButton = document.getElementById("end-walk");
 const timerDisplay = document.getElementById("timer");
 const saveStatus = document.getElementById("save-status");
 const notesInput = document.getElementById("notes");
+walkerSelect.value = localStorage.getItem("lastWalker") || "";
+
+walkerSelect.addEventListener("change", () => {
+  localStorage.setItem("lastWalker", walkerSelect.value);
+});
 
 let walkActive = false;
 let walkStartTime = null;
@@ -137,6 +142,7 @@ function endWalk() {
   }
 
   clearInterval(timerInterval);
+  localStorage.removeItem("activeWalk");
 
   walkActive = false;
   walkStartTime = null;
@@ -192,7 +198,12 @@ connectionButton.addEventListener("click", () => {
 let isSyncing = false;
 
 async function syncWalks() {
-  if (isSyncing || !navigator.onLine) return;
+  if (isSyncing) return;
+
+  if (!navigator.onLine) {
+    saveStatus.textContent = "Device offline. Walks saved locally.";
+    return;
+  }
 
   const accessKey = localStorage.getItem("accessKey");
 
@@ -208,7 +219,10 @@ async function syncWalks() {
 
     const pendingWalks = history.filter((walk) => !walk.synced);
 
-    if (pendingWalks.length === 0) return;
+    if (pendingWalks.length === 0) {
+      saveStatus.textContent = "All walks synchronised!";
+      return;
+    }
 
     saveStatus.textContent = "Synchronising walks...";
 
@@ -255,3 +269,44 @@ async function syncWalks() {
 window.addEventListener("online", syncWalks);
 
 syncWalks();
+
+document.getElementById("sync-now").addEventListener("click", syncWalks);
+
+function restoreActiveWalk() {
+  const saved = localStorage.getItem("activeWalk");
+
+  if (!saved) return;
+
+  const activeWalk = JSON.parse(saved);
+
+  walkActive = true;
+  walkStartTime = activeWalk.startTime;
+  events = activeWalk.events;
+
+  walkerSelect.value = activeWalk.walker;
+  notesInput.value = activeWalk.notes;
+
+  walkerSelect.disabled = true;
+  startButton.disabled = true;
+  endButton.disabled = false;
+
+  updateCounters();
+  updateTimer();
+
+  timerInterval = setInterval(updateTimer, 1000);
+
+  saveStatus.textContent = "Walk resumed";
+}
+
+restoreActiveWalk();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("./sw.js")
+    .then(() => {
+      console.log("Service worker registered");
+    })
+    .catch((error) => {
+      console.error("Service worker registration failed:", error);
+    });
+}
