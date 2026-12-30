@@ -1,0 +1,171 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f7f5ef;
+    color: #333333;
+}
+
+.app {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 0;
+}
+
+header p {
+    color: #777777;
+    margin: 6px 0;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+select,
+textarea {
+    width: 100%;
+    padding: 14px;
+    font: inherit;
+    font-size: 16px;
+    border: 1px solid #d8d5cc;
+    border-radius: 12px;
+    background: white;
+}
+
+button {
+    font: inherit;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#start-walk,
+#end-walk {
+    width: 100%;
+    background: #456b53;
+    color: white;
+    margin-top: 16px;
+}
+
+#end-walk {
+    background: #333333;
+}
+
+.walk-timer {
+    text-align: center;
+    padding: 24px 0;
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+}
+
+.counters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.counter {
+    padding: 16px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.pee-counter {
+    background: #f4e5ae;
+}
+
+.poop-counter {
+    background: #e4d0bf;
+}
+
+.counter h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+#pee-count,
+#poop-count {
+    display: block;
+    font-size: 64px;
+    font-weight: 700;
+    margin: 12px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.counter button {
+    width: 100%;
+}
+
+#add-pee {
+    background: #d4ad40;
+    color: #333333;
+    min-height: 64px;
+}
+
+#add-poop {
+    background: #89664d;
+    color: white;
+    min-height: 64px;
+}
+
+#undo-pee,
+#undo-poop {
+    background: transparent;
+    color: #555555;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.walk-notes {
+    margin-top: 24px;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#save-status {
+    text-align: center;
+    font-size: 14px;
+    color: #777777;
+}
+
+#connection-settings {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px;
+    background: transparent;
+    color: #777777;
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: underline;
+}
