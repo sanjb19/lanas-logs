@@ -1,8 +1,9 @@
-const CACHE_NAME = "lanas-logs-v1";
+const CACHE_NAME = "lanas-logs-v2";
 
 const APP_FILES = [
   "./",
   "./index.html",
+  "./logs.html",
   "./style.css",
   "./script.js",
   "./manifest.json",

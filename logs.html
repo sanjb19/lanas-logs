@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f5f5">
+    <title>Recent logs · Lana's Logs</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">    <link rel="icon" type="image/png" href="icon-192.png">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="app">
+
+        <header>
+            <details class="burger-menu">
+                <summary aria-label="Open menu">☰</summary>
+                <div class="burger-menu-content">
+                    <button id="sync-now">Sync now</button>
+                    <button id="connection-settings">Connection settings</button>
+                    <a class="spreadsheet-link" href="https://docs.google.com/spreadsheets/d/1C9nXkeeiwN0dzWzsMua0QMTxgWG7aZoEBG1cWFOkATI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        Spreadsheet
+                    </a>
+                </div>
+            </details>
+            <h1>Lana's 🪵s</h1>
+            <p>Recent logs</p>
+        </header>
+
+        <a class="page-link" href="index.html">← Back to logger</a>
+        <p id="save-status" role="status"></p>
+        <section class="log-controls" aria-label="Log filters">
+            <label for="filter-walker">Walker</label>
+            <select id="filter-walker"><option value="all">Everyone</option><option value="sandy">Sandy</option><option value="nikki">Nikki</option><option value="josh">Josh</option></select>
+            <label for="group-logs">Group by</label>
+            <select id="group-logs"><option value="walk">Walk / session</option><option value="day">Day</option></select>
+            <label for="sort-logs">Sort by</label>
+            <select id="sort-logs"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+        </section>
+        <section class="recent-events">
+            <h2>Recent poop&peep events · last 24 hours</h2>
+            <div id="recent-events-list"></div>
+        </section>
+    </main>
+    <button id="scroll-top" type="button" aria-label="Scroll to top" hidden>
+        ↑
+    </button>
+</body>
+</html>

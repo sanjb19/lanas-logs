@@ -15,31 +15,61 @@
     <main class="app">
 
         <header>
-            <h1>Lana's Logs</h1>
-            <p>Walk & toilet tracker</p>
+            <details class="burger-menu">
+                <summary aria-label="Open menu">☰</summary>
+                <div class="burger-menu-content">
+                    <button id="sync-now">Sync now</button>
+                    <button id="connection-settings">Connection settings</button>
+                    <a class="spreadsheet-link" href="https://docs.google.com/spreadsheets/d/1C9nXkeeiwN0dzWzsMua0QMTxgWG7aZoEBG1cWFOkATI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        Spreadsheet
+                    </a>
+                </div>
+            </details>
+            <h1>Lana's 🪵s</h1>
+            <p>Poops & Peeps tracker</p>
         </header>
 
         <section class="walker-selection">
-            <label for="walker">Who's walking Lana?</label>
+            <label for="walker">who's holding lana's hand?</label>
             <select id="walker">
-                <option value="">Select walker</option>
-                <option value="sanjana">Sanjana</option>
-                <option value="sister">Sister</option>
-                <option value="partner">Partner</option>
+                <option value="">Select Slave</option>
+                <option value="sandy">sandy</option>
+                <option value="nikki">nikki</option>
+                <option value="josh">josh</option>
             </select>
         </section>
+        <div class="walker-buttons">
+            <button type="button" class="walker-button" data-walker="sandy">
+                <span class="walker-circle">S</span>
+                <span class="walker-name">sandy</span>
+            </button>
+
+            <button type="button" class="walker-button" data-walker="nikki">
+                <span class="walker-circle">N</span>
+                <span class="walker-name">nikki</span>
+            </button>
+
+            <button type="button" class="walker-button" data-walker="josh">
+                <span class="walker-circle">J</span>
+                <span class="walker-name">josh</span>
+            </button>
+        </div>
 
         <button id="start-walk">Start walk</button>
-
+        
         <section class="walk-timer">
             <span id="timer">00:00</span>
         </section>
 
+        <p class="counter-caption">Last 60 minutes · all slaves</p>
         <section class="counters">
 
             <div class="counter pee-counter">
                 <h2>Pees</h2>
                 <span id="pee-count">0</span>
+                <p class="daily-total">
+                    <strong id="daily-pee-count">0</strong> today
+                </p>
                 <button id="add-pee" disabled>+ Pee</button>
                 <button id="undo-pee" disabled>Undo</button>
             </div>
@@ -47,23 +77,31 @@
             <div class="counter poop-counter">
                 <h2>Poops</h2>
                 <span id="poop-count">0</span>
+                <p class="daily-total">
+                    <strong id="daily-poop-count">0</strong> today
+                </p>
                 <button id="add-poop" disabled>+ Poop</button>
                 <button id="undo-poop" disabled>Undo</button>
             </div>
 
         </section>
+        <a class="page-link" href="logs.html">View logs →</a>
+         <p id="save-status" role="status"></p>
 
         <section class="walk-notes">
             <label for="notes">Notes (optional)</label>
             <textarea id="notes" placeholder="Anything unusual?"></textarea>
         </section>
+        <section class="recent-events">
+            <h2>Latest toilet events · add notes</h2>
+            <div id="recent-events-list"></div>
+        </section>
 
-        <button id="end-walk" disabled>End walk</button>
-
-        <p id="save-status" role="status"></p>
-        <button id="sync-now">Sync now</button>
-        <button id="connection-settings">Connection settings</button>
-
+       
+        
     </main>
+    <button id="scroll-top" type="button" aria-label="Scroll to top" hidden>
+        ↑
+    </button>
 </body>
 </html>
